@@ -1,0 +1,261 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.haut{
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    background-color:#eaeef4;
+}
+header{
+    padding: 15px 0px; 
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+.logo a{
+    text-decoration: none;
+    color: black;
+    font-size: 25px;
+    font-weight: bold;
+}
+.logo a span{
+    color:white;
+    background-color: #5e44a2;
+    padding: 5px 10px;
+    border-radius: 50%;
+}
+nav{
+    width: 50%;
+}
+.menu{
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+}
+nav a{
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+}
+.enfant{
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    display:none;
+    position: absolute;
+    top: 100%;
+    list-style: none;
+    left: 10px;
+    width: 100px;
+    padding: 10px;
+}
+.enfant li a:hover{
+    color: #5e44a2;
+}
+.parent{
+    position: relative;
+}
+.parent:hover .enfant{
+    display: block;
+}
+.start a{
+    text-decoration: none;
+    color: white;
+    background-color: #5e44a2;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.start a:hover{
+    background-color: white;
+    color: #5e44a2;
+    border: 2px solid #5e44a2;
+}
+.hero{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.gauche span{
+    font-size: 20px;
+    color: #5e44a2;
+}
+h1{
+    font-size: 50px;
+    margin: 20px 0px;
+    width: 50%;
+}
+.gauche p{
+    width: 50%;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.gauche div{
+    display: flex;
+    width: 50%;
+    gap: 20px;
+}
+.gauche div a{
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.potential{
+    background-color: #5e44a2;
+    color: white;
+}
+.potential:hover{
+    background-color: white;
+    color: #5e44a2;
+    border: 2px solid #5e44a2;
+}
+.learn{
+    background-color: white;
+    color: #5e44a2;
+    border: 2px solid #5e44a2;
+}
+.learn:hover{
+    background-color: #5e44a2;
+    color: white;
+}
+.droite{
+    position: relative;
+}
+.experience, .return{
+    width: 200px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    position: absolute;
+}
+.experience{
+    top: -25px;
+    left: -50px;
+}
+.return{
+    top: 150px;
+    left:-180px;
+}
+header, .hero{
+    width: 80%;
+    margin: 0px auto;
+}
+.milieu{
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 0px;
+    width: 80%;
+    margin: 0px auto;
+    gap: 20px;
+}
+.right{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px 20px;
+    width: 50%;
+}
+.right p{
+    width: 80%;
+}
+h2{
+    font-size: 40px;
+    width: 100%;
+}
+.right div a{
+    background-color: #5e44a2;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.right div a:hover{
+    background-color: white;
+    color: #5e44a2;
+    border: 2px solid #5e44a2;
+}
+.left{
+    width: 50%;
+    height: 700px;
+}
+.bas{
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background-color: #eaeef4;
+    gap: 20px;
+}
+.bas span, .bas h2, .view{
+    text-align: center;
+}
+.bas span{
+    color: #5e44a2;
+}
+.offer{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(2,1fr);
+    gap: 20px;
+    width: 80%;
+    margin: 0px auto;
+}
+.offer div{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+.offer div i{
+    color: #5e44a2;
+    font-size: 20px;
+    background-color: #eaeef4;
+    width: 10%;
+    text-align: center;
+    padding: 10px 0px;
+    border-radius: 50%;
+}
+.blue{
+    background-color: #5e44a2 !important;
+    color: white;
+}
+.blue i{
+    background-color: white !important;
+}
+.blue .lien i{
+    color: white !important;
+}
+.blue .lien{
+    color: white !important;
+}
+.lien{
+    text-decoration: none;
+    color: black;
+}
+.lien i{
+    background-color: transparent !important;
+    color: black !important;
+}
+.view{
+    align-self: center;
+}
+.view a{
+    background-color: #5e44a2;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.view a:hover{
+    background-color: white;
+    color: #5e44a2;
+    border: 2px solid #5e44a2;
+}

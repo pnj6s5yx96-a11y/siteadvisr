@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advisr - Business Consulting</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+        ============================================ */
+        :root {
+            --primary: #5e44a2;
+            --primary-light: #7a62c0;
+            --bg-light: #eaeef4;
+            --white: #ffffff;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+        ============================================ */
+        .haut {
+            background-color: var(--bg-light);
+        }
+
+        .navbar-custom {
+            background-color: var(--bg-light);
+            padding: 15px 0;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: black;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo a span {
+            color: white;
+            background-color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Nav links */
+        .navbar-nav .nav-link {
+            color: black !important;
+            font-size: 16px;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+            border: none;
+            border-radius: 8px;
+            min-width: 130px;
+        }
+
+        .dropdown-item:hover {
+            color: var(--primary);
+            background-color: var(--bg-light);
+        }
+
+        .dropdown-toggle::after {
+            display: none;
+        }
+
+        .dropdown-toggle .fa-chevron-down {
+            font-size: 11px;
+            margin-left: 4px;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-toggle.show .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* CTA Button */
+        .btn-start {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-start:hover {
+            background-color: white;
+            color: var(--primary) !important;
+            border: 2px solid var(--primary);
+        }
+
+        /* Hamburger color */
+        .navbar-toggler {
+            border-color: var(--primary);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%235e44a2' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero-section {
+            padding: 60px 0 0 0;
+        }
+
+        .hero-badge {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: clamp(30px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn-potential {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-potential:hover {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-learn {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-learn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Right / Image zone */
+        .hero-right {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-right img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Stats cards */
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 170px;
+        }
+
+        .stat-card strong {
+            font-size: 26px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-card span {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* On desktop : superposition absolue */
+        @media (min-width: 992px) {
+            .hero-right {
+                position: relative;
+            }
+
+            .stat-experience {
+                position: absolute;
+                top: 20px;
+                left: -60px;
+                z-index: 10;
+            }
+
+            .stat-return {
+                position: absolute;
+                top: 170px;
+                left: -100px;
+                z-index: 10;
+            }
+        }
+
+        /* On mobile/tablet : stats en ligne sous l'image */
+        @media (max-width: 991px) {
+            .stat-experience,
+            .stat-return {
+                position: relative;
+                top: auto;
+                left: auto;
+            }
+
+            .stats-row {
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+                flex-wrap: wrap;
+                margin-top: 20px;
+                padding-bottom: 30px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .stats-row {
+                display: contents;
+            }
+        }
+
+        /* ============================================
+           ABOUT SECTION (milieu)
+        ============================================ */
+        .about-section {
+            padding: 70px 0;
+            background-color: white;
+        }
+
+        .about-img-wrapper {
+            height: 500px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .about-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-badge {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .about-title {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .about-text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .btn-discover {
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 15px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-discover:hover {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* ============================================
+           SERVICES SECTION (bas)
+        ============================================ */
+        .services-section {
+            background-color: var(--bg-light);
+            padding: 60px 0;
+        }
+
+        .section-badge {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+            display: block;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* Service card */
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 24px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card .card-icon {
+            color: var(--primary);
+            font-size: 18px;
+            background-color: var(--bg-light);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .service-card .lien {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .service-card .lien:hover {
+            color: var(--primary);
+        }
+
+        .service-card .lien i {
+            margin-left: 6px;
+        }
+
+        /* Card bleue (highlighted) */
+        .service-card.blue {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .service-card.blue .card-icon {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .service-card.blue h3 {
+            color: white;
+        }
+
+        .service-card.blue p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .service-card.blue .lien {
+            color: white;
+        }
+
+        .service-card.blue .lien:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* View all button */
+        .btn-view {
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 15px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-view:hover {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* ============================================
+           RESPONSIVE TWEAKS
+        ============================================ */
+        @media (max-width: 767px) {
+            .hero-section {
+                padding: 30px 0 0;
+            }
+
+            .about-img-wrapper {
+                height: 300px;
+                margin-bottom: 30px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .btn-start {
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================
+         SECTION HAUT (Header + Hero)
+    ============================= -->
+    <section class="haut">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+
+                <!-- Logo -->
+                <a class="navbar-brand logo" href="#">
+                    <span>A</span> Advisr
+                </a>
+
+                <!-- Toggler mobile -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Nav items -->
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav mx-auto gap-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About Us</a>
+                        </li>
+
+                        <!-- Dropdown Pages -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Pages <i class="fa-solid fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Page 1</a></li>
+                                <li><a class="dropdown-item" href="#">Page 2</a></li>
+                                <li><a class="dropdown-item" href="#">Page 3</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Services</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Case Studies</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Blogs</a>
+                        </li>
+
+                    </ul>
+
+                    <!-- CTA -->
+                    <div class="d-flex mt-3 mt-lg-0">
+                        <a href="#" class="btn-start">Start Your Journey</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <div class="hero-section">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+
+                    <!-- Gauche -->
+                    <div class="col-lg-6">
+                        <span class="hero-badge">Welcome to Advisor</span>
+                        <h1 class="hero-title">Cultivate Your Brand And Expand Your Business</h1>
+                        <p class="hero-desc">
+                            Your Partner in Achieving Sustainable Growth and Success.
+                            Unlock Your Potential and Drive Growth — we help businesses thrive.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 hero-buttons">
+                            <a href="#" class="btn-potential">Unlock Your Potential</a>
+                            <a href="#" class="btn-learn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <!-- Droite -->
+                    <div class="col-lg-6">
+                        <div class="hero-right">
+
+                            <!-- Stats : absolues sur desktop, en ligne sur mobile -->
+                            <div class="stats-row">
+                                <div class="stat-card stat-experience">
+                                    <strong>16+</strong>
+                                    <span>Years of Experience</span>
+                                </div>
+                                <div class="stat-card stat-return">
+                                    <strong>95%</strong>
+                                    <span>Return on Investment</span>
+                                </div>
+                            </div>
+
+                            <img
+                                src="https://vyxelleqranto.com/lander/drakhelmvorngard_com_1776896074/assets/img/image/hero8-main-img.png"
+                                alt="Photo of Advisor">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ============================
+         SECTION MILIEU (About)
+    ============================= -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <!-- Image gauche -->
+                <div class="col-lg-6">
+                    <div class="about-img-wrapper">
+                        <img src="https://nuthatchbookkeeping.com/wp-content/uploads/2024/01/working-img-1.png"
+                            alt="Collaborateurs">
+                    </div>
+                </div>
+
+                <!-- Texte droite -->
+                <div class="col-lg-6">
+                    <div class="d-flex flex-column gap-3 ps-lg-4">
+                        <span class="about-badge">About Us</span>
+                        <h2 class="about-title">Partner With Our Trusted Consultants Today</h2>
+                        <p class="about-text">
+                            At Advisor Consulting Company, we are a trusted business consulting firm dedicated to
+                            helping businesses thrive and reach their full potential. Our team of experienced
+                            consultants brings diverse industry knowledge and expertise in various business
+                            disciplines. We prioritize understanding your unique challenges and goals.
+                        </p>
+                        <p class="about-text">
+                            We deliver customized solutions tailored to your specific needs. We are committed to
+                            providing exceptional service, innovative strategies, and tangible results for our clients.
+                        </p>
+                        <div>
+                            <a href="#" class="btn-discover">Discover Our Services</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================
+         SECTION BAS (Services)
+    ============================= -->
+    <section class="services-section">
+        <div class="container">
+
+            <!-- Titre -->
+            <span class="section-badge mb-2">Our Service</span>
+            <h2 class="section-title mb-5">Consulting Services We Offered</h2>
+
+            <!-- Grille de cartes -->
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Strategy Consulting</h3>
+                        <p>We help your business define a clear direction with actionable roadmaps,
+                            competitive positioning, and long-term growth strategies aligned to your goals.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card blue">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3>Strategy and Planning</h3>
+                        <p>From business model design to operational blueprints, we build structured plans
+                            that turn your vision into measurable milestones and sustainable performance.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3>Marketing and Sales</h3>
+                        <p>We craft targeted marketing strategies and sales frameworks that boost brand
+                            visibility, attract qualified leads, and convert prospects into loyal customers.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3>IT Consulting</h3>
+                        <p>Our IT experts guide your digital transformation, from infrastructure optimization
+                            to software selection and cybersecurity, ensuring your technology drives results.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="card-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        <h3>Change Management</h3>
+                        <p>We support organizations through transitions by building change-ready cultures,
+                            minimizing disruption, and aligning teams around a shared transformation vision.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                        <h3>Process Improvement</h3>
+                        <p>We analyze your workflows, identify bottlenecks, and implement lean methodologies
+                            that reduce costs, increase efficiency, and elevate overall business performance.</p>
+                        <a href="#" class="lien">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bouton View All -->
+            <div class="text-center mt-5">
+                <a href="#" class="btn-view">View All Our Services</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
